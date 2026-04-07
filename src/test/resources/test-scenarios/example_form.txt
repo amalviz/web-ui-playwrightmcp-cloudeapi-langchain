@@ -1,0 +1,31 @@
+# Form Interaction Tests
+# Tests form filling and submission on publicly available demo sites
+
+@scenario: Fill and submit a basic contact form on httpbin
+@url: https://httpbin.org/forms/post
+@tags: forms, regression
+
+Navigate to https://httpbin.org/forms/post
+Wait for the form to be visible
+Assert that the page contains a form
+Type "John Doe" into the field labeled "Customer name"
+Type "large" into the size field or select the large pizza option
+Check the checkbox for "Bacon" topping if it is visible
+Type "Please deliver between 6-8 PM" into the delivery comments field
+Take a screenshot named "form_filled"
+Click the Order button to submit the form
+Wait for the response page to load
+Assert that the current URL contains "httpbin.org"
+Take a screenshot named "form_submitted"
+
+
+@scenario: Verify page elements on a public demo site
+@url: https://the-internet.herokuapp.com
+@tags: smoke, demo
+
+Navigate to https://the-internet.herokuapp.com
+Assert that the page title contains "The Internet"
+Assert that text "Welcome to the-internet" is visible on the page
+Assert that the link "Form Authentication" is visible
+Assert that the link "Checkboxes" is visible
+Take a screenshot named "herokuapp_homepage"

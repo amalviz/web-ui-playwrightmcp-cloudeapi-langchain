@@ -1,0 +1,26 @@
+# Google Search Test Scenarios
+# Tests basic search functionality on google.com
+
+@scenario: Google search returns relevant results
+@url: https://www.google.com
+@tags: smoke, search
+
+Navigate to https://www.google.com
+Wait for the search input field to be visible
+Type "Playwright test automation" into the search input
+Press Enter to submit the search
+Wait for the search results page to load
+Assert that the page title contains "Playwright test automation"
+Assert that search results are visible on the page
+Take a screenshot named "google_search_results"
+
+
+@scenario: Google search I'm Feeling Lucky button exists
+@url: https://www.google.com
+@tags: smoke
+
+Navigate to https://www.google.com
+Wait for the Google homepage to fully load
+Assert that the "Google Search" button is visible on the page
+Assert that the "I'm Feeling Lucky" button is visible
+Take a screenshot named "google_homepage"

@@ -1,0 +1,39 @@
+# Wikipedia Navigation Tests
+# Tests that Wikipedia pages load and contain expected content
+
+@scenario: Wikipedia homepage loads with search functionality
+@url: https://www.wikipedia.org
+@tags: smoke, navigation
+
+Navigate to https://www.wikipedia.org
+Assert that the page title contains "Wikipedia"
+Assert that the search input field is visible on the page
+Assert that the "English" language link is visible
+Take a screenshot named "wikipedia_homepage"
+
+
+@scenario: Wikipedia article search and navigation
+@url: https://www.wikipedia.org
+@tags: regression, search
+
+Navigate to https://www.wikipedia.org
+Click on the link for the English version of Wikipedia
+Wait for the English Wikipedia homepage to load
+Type "Software testing" into the Wikipedia search box
+Press Enter to submit the search
+Wait for the search results or article page to load
+Assert that the current URL contains "wikipedia.org"
+Assert that "testing" appears somewhere on the page
+Take a screenshot named "wikipedia_software_testing"
+
+
+@scenario: Wikipedia article has expected sections
+@url: https://en.wikipedia.org/wiki/Test_automation
+@tags: content, regression
+
+Navigate to https://en.wikipedia.org/wiki/Test_automation
+Wait for the article to load
+Assert that the page title contains "Test automation"
+Assert that text "automation" is visible on the page
+Get the current page title and verify it loaded
+Take a screenshot named "wikipedia_test_automation_article"
